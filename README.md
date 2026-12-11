@@ -2,14 +2,35 @@
 
 An open-source, native macOS menu-bar app that saves a group of open windows and brings it back with a keyboard shortcut. No account, network calls, or third-party dependencies.
 
-## Run it
+## Install with Homebrew
 
-Requires macOS 14 or later and the Xcode Command Line Tools (`xcode-select --install`). Clone the repository, then run:
+Requires macOS 14 or later and Apple's Xcode Command Line Tools (`xcode-select --install` if needed).
+
+```sh
+brew install directional-star/windowharbor/windowharbor
+windowharbor
+```
+
+The [third-party tap](https://github.com/directional-star/homebrew-windowharbor)
+builds the pinned release from source on your Mac. It is a formula, not an
+official Homebrew cask or a notarised prebuilt download. If Homebrew asks for
+trust, review the formula and trust only that package. The `windowharbor`
+command opens the menu-bar app. Run `windowharbor --self-test` to check the
+installed build. To remove it, run
+`brew uninstall directional-star/windowharbor/windowharbor`; this leaves your
+saved workspaces alone.
+
+## Build without Homebrew
+
+MacPorts and Nix are not currently published install channels. Use these same
+source steps if you prefer not to use Homebrew. Clone the repository and run:
 
 ```sh
 ./scripts/build.sh
 open dist/WindowHarbor.app
 ```
+
+## Save and restore a workspace
 
 1. Open the WindowHarbor menu and select **Accessibility Settings**. Enable **WindowHarbor** in **System Settings → Privacy & Security → Accessibility**. That permission lets the app read and move windows. WindowHarbor never changes the permission for you.
 2. Arrange your windows. Choose **Save workspace…**, enter a name, and select the apps to include.
